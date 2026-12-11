@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225047-3491-BarryConjectureTwentyThreeRueppelHankelProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every \\(n\\ge 0\\),\n\\[\n\\frac{1+(-1)^n h_n H_n}{2}=a(n+1)?\n\\]",
+          "title": "Barry’s Conjecture Twenty-Three on the Rueppel Hankel Product",
+          "value": "The identity relates the signs of two integer Hankel determinants to the parity of the number of runs of ones in the binary expansion of the matrix size."
+        },
+        "zh": {
+          "statement": "是否对每个 \\(n\\ge 0\\) 都有\n\\[\n\\frac{1+(-1)^n h_n H_n}{2}=a(n+1)?\n\\]",
+          "title": "Barry 关于 Rueppel 序列汉克尔行列式乘积的第二十三号猜想",
+          "value": "这个恒等式把两个整数汉克尔行列式的符号与矩阵阶数的二进制展开中全由数字一组成的极大连续段的个数的奇偶性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Section Six, Conjecture Twenty-Three, page fourteen, in the second arXiv version. The definitions are in Section One, pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry proposed this product identity. The related signed comparison is discussed after Conjecture Eight of the same paper.",
+        "revision": "6e69e99ca9c28bbbec9ebeb210f92a0d88dd6a67",
+        "sha256": "114f6cba40826d277efed3e1c693a6f56e09055b78e8cd78cbdde913e6016cfb"
+      },
+      "state": "preparing",
+      "target_digest": "7b8c267304d6fb321664e1822052a15dabc63231d7f550ae4540f47e834e610f"
+    }
+  }
 }
