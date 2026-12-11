@@ -1,3 +1,26 @@
+# Barry’s Conjecture Twenty-Three on the Rueppel Hankel Product
+
+## Original statement
+
+Is it true that for every \(n\ge 0\),
+\[
+\frac{1+(-1)^n h_n H_n}{2}=a(n+1)?
+\]
+
+## Source or original work
+
+Paul Barry, Conjectures and results on some generalized Rueppel sequences, 2021. Section Six, Conjecture Twenty-Three, page fourteen.
+
+## Definitions and assumptions
+
+Let \(r_k=1\) when \(k+1\) is a power of two, and let \(r_k=0\) otherwise, for \(k\ge 0\). For each nonnegative integer \(n\), take the two Hankel determinants over the integers
+\[
+h_n=\det(r_{i+j})_{0\le i,j\le n}, \qquad H_n=\det(r_{i+j+1})_{0\le i,j\le n}.
+\]
+For each nonnegative integer \(m\), let \(a(m)\in\{0,1\}\) be the number of maximal blocks of consecutive ones in the binary expansion of \(m\), reduced modulo two. This is OEIS A268411.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
