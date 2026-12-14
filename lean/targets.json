@@ -31,8 +31,8 @@
         "locator": "Section Six, Conjecture Twenty-Three, page fourteen, in the second arXiv version. The definitions are in Section One, pages one and two.",
         "path": "README.md",
         "prior_credit": "Paul Barry proposed this product identity. The related signed comparison is discussed after Conjecture Eight of the same paper.",
-        "revision": "6e69e99ca9c28bbbec9ebeb210f92a0d88dd6a67",
-        "sha256": "114f6cba40826d277efed3e1c693a6f56e09055b78e8cd78cbdde913e6016cfb"
+        "revision": "b14763fcb8d5c1f3b25f12b55d6e866b2c7267bd",
+        "sha256": "f43fdccb4dbbb3d42dbf5989e0126399533af86291183fd05ba956c4fa88381a"
       },
       "state": "preparing",
       "target_digest": "7b8c267304d6fb321664e1822052a15dabc63231d7f550ae4540f47e834e610f"
