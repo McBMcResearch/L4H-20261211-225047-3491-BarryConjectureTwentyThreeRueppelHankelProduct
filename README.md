@@ -19,6 +19,27 @@ h_n=\det(r_{i+j})_{0\le i,j\le n}, \qquad H_n=\det(r_{i+j+1})_{0\le i,j\le n}.
 \]
 For each nonnegative integer \(m\), let \(a(m)\in\{0,1\}\) be the number of maximal blocks of consecutive ones in the binary expansion of \(m\), reduced modulo two. This is OEIS A268411.
 
+## Source attribution
+
+Authors: Paul Barry
+
+Location: Section Six, Conjecture Twenty-Three, page fourteen, in the second arXiv version. The definitions are in Section One, pages one and two.
+
+Paul Barry proposed this product identity. The related signed comparison is discussed after Conjecture Eight of the same paper.
+
+Previous manuscript commit: `6e69e99ca9c28bbbec9ebeb210f92a0d88dd6a67`
+
+## 中文题名
+
+Barry 关于 Rueppel 序列汉克尔行列式乘积的第二十三号猜想
+
+## 中文题面
+
+是否对每个 \(n\ge 0\) 都有
+\[
+\frac{1+(-1)^n h_n H_n}{2}=a(n+1)?
+\]
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
