@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=0 与 k=1 分别对应 2^0 和 2^1，均取一。k=2 对应三，故取零。",
+      "clause": "rueppel-sequence",
+      "conclusion": "满足支撑条件时取整数一，其余取整数零，恰好给出原生成函数在每个次数的系数。",
+      "definitions": "第 2 页 r(x) 的非零项恰在指数 2^t−1，正数 k+1 等于 2^⌊log₂(k+1)⌋ 当且仅当它是二的幂。",
+      "dependencies": "依据第 1 至 2 页对 Rueppel 数列的定义，借助 Nat.log2 对所有正整数的取整含义完成对应。",
+      "hypotheses": "自然数指标使 k+1 始终为正，因而可用向下取整的二进制对数刻画其是否为二的幂。",
+      "nonvacuity": "k=0 和 k=2 分别使条件成立与失败，两支均会实际取值，且矩阵会用到这些系数。",
+      "quantifiers": "数列由每个自然数 k 的系数确定，Lean 的函数定义同样覆盖 k 从零开始的全部指标。",
+      "scope_and_credit": "Paul Barry 第 1 至 2 页给出的 A036987 适用于猜想二十三的两个矩阵，支撑条件保留全部系数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时行列式是 1 阶矩阵的唯一元素 r_0=1，故与原文的首项一致。",
+      "clause": "unshifted-hankel",
+      "conclusion": "代码中的 h 是零移位矩阵的行列式，与第 6 节定义的 h_n 对应。",
+      "definitions": "由整数值 Rueppel 系数组成矩阵，Fin (n+1) 的两个值相加定位第 i+j 项。",
+      "dependencies": "第 2 页给出零起始汉克尔公式，Lean 的 Fin 索引与矩阵行列式实现该有限构造。",
+      "hypotheses": "只依赖原数列定义和 n 为自然数，整数域上的行列式允许零和负值。",
+      "nonvacuity": "n=1 时矩阵由 r_0、r_1 和 r_2 构成，行列式为负一，整数符号确实进入乘积。",
+      "quantifiers": "对每个自然数 n，行列双指标 i 和 j 各自遍历从零到 n 的全部 n+1 个值。",
+      "scope_and_credit": "Paul Barry 第 2 页的行列式定义和第 14 页对 h_n 的指定共同确定此处的零移位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=0 时 H_0=r_1=1。n=1 时对角为 r_1、r_3，非对角为 r_2，行列式为一。",
+      "clause": "once-shifted-hankel",
+      "conclusion": "代码中的 H 对应 Barry 的 H_n，矩阵阶数为 n+1，正好与 h 的阶数相同。",
+      "definitions": "取一次前移后的第 i+j 项，即原数列的 r_{i+j+1}，并在整数上取行列式。",
+      "dependencies": "第 14 页明确选用 r_{n+1}，沿用第 2 页的零起始汉克尔约定来确定矩阵。",
+      "hypotheses": "序列定义覆盖所有非负下标，因此最大所需下标 2n+1 同样有确定值。",
+      "nonvacuity": "在 n=1 时一次前移使行列式从 h_1 的负一变为 H_1 的正一，移位能影响有符号结论。",
+      "quantifiers": "对每个自然数 n，H 与 h 使用同样的有限指标范围，前移发生在序列下标。",
+      "scope_and_credit": "一次前移由 Barry 在猜想二十三之前指定，保留了该外部原问对乘积第二个因子所用矩阵的全部要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 的空和给零。m=1 在第零位记一段。m=5 的二进制 101 有两段，奇偶值为零。",
+      "clause": "binary-runs-parity",
+      "conclusion": "每段贡献一次，最后模二得到零或一，等同于 Barry 在第 14 页描述的 A268411。",
+      "definitions": "自然数整除后对二取模提取第 j 位。每个极大连续一段恰有一个最高位，其相邻更高位为零。",
+      "dependencies": "使用相邻位的整除与余数及有限求和即可实现原定义，所有涉及的较高位都由同一个位公式给出。",
+      "hypotheses": "从零到 m−1 的求和已纳入所有一位。若 j≥m，则 2^j≥j+1>m，第 j 位为零。",
+      "nonvacuity": "m=1 与 m=5 分别给出一和零，二进制段数的奇偶性在目标允许的取值内确有变化。",
+      "quantifiers": "二进制统计定义在每个自然数 m 上，目标在每个 n 对应的 m=n+1 处求值。",
+      "scope_and_credit": "采用第 14 页原文对 A268411 的逐指标定义，移位 n+1 同时保存在双语等式和 Lean 中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 纳入全称量化，此时两行列式都是一，右侧取 A268411(1)=1，即该移位序列的首项。",
+      "clause": "all-indices",
+      "conclusion": "全称命题的证明覆盖整条序列，否证则等价于存在一个自然数指标使等式失败。",
+      "definitions": "第 n 项使用两个同阶的 n+1 阶矩阵，右侧则把矩阵阶数作为二进制统计的参数。",
+      "dependencies": "第 2 页的汉克尔下标约定和第 14 页的序列等式共同固定全称范围，Lean 使用自然数实现。",
+      "hypotheses": "自然数域给出原题所需的非负性。源码从定义构造两个行列式和奇偶值，无需额外假设。",
+      "nonvacuity": "每个自然数都确定实际矩阵和奇偶值，量化在所有阶数上产生可检验的等式。",
+      "quantifiers": "Barry 提问的是两个零起始序列相等，每个 n 都有一条等式，Lean 量化全部自然数 n。",
+      "scope_and_credit": "完整采用 Paul Barry 第 23 号猜想的序列相等要求，有限前缀与相关猜想仅提供背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时两侧均为二。n=4 时 h_4=1、H_4=−1，a(5)=0，故两侧均为零。",
+      "clause": "signed-product-identity",
+      "conclusion": "Lean 等式为 1+(-1)^n h_n H_n=2a(n+1)，与原式等价，也保留失败时的同一指标。",
+      "definitions": "指数取零起始的 n，两个行列式与负一的幂均取整数值，右侧将自然数奇偶值转为整数。",
+      "dependencies": "由原文两种行列式及 A268411 的定义构造左右两边，等价变形只依赖有理数中乘二可逆。",
+      "hypotheses": "在有理数中二非零，原印刷分式等式可两边乘二。整数到有理数的嵌入保持并反映等式。",
+      "nonvacuity": "整数方程保留符号与倍数约束，并能否证任一失败指标。n=0 与 n=4 的两种右值均可实际出现。",
+      "quantifiers": "等式逐一要求所有 n∈ℕ 的有符号乘积与同一指标对应的段数奇偶值相符。",
+      "scope_and_credit": "以 Barry 第 14 页印出的猜想二十三为准。第 6 页猜想八的显示式和随后带符号表述有各自范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0cda0a2e7be4be1c49864d42359186a8ae993868f25521793c7fa5d823986bcb",
+  "repository": "lean4human/L4H-20261211-225047-3491-BarryConjectureTwentyThreeRueppelHankelProduct",
+  "reviewer_operation": "site-review-XTCxZ5P6zsuxhMQ8POMLEbYKKfuPdZ1tnkuvPTLyumQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 的第 6 节第 14 页载有明确编号、两个待取变换的序列和完整等式，第 1 至 2 页给出数列生成函数及零起始行列式约定。冻结稿保留全部自然数 n、两种移位、指数符号、分母二与 n+1 处的段数奇偶值。Lean 的六处对应覆盖这些组成部分，任一方向的结论均能回答同一原问。本版管理引文的作者、书名、年份、版本页码、原始猜想角色和中译定位均与固定来源一致。第 12 页的前缀及第 15 页的行列式通式没有给出与 A268411 的全指标比较。第 6 页猜想八的显示式在指标二取负一而 A268411(2)=1。其后段落给出相关归一化带符号序列的前缀，冻结稿引用这一背景并采用第 23 号猜想的确切等式。",
+  "source_digest": "f43fdccb4dbbb3d42dbf5989e0126399533af86291183fd05ba956c4fa88381a",
+  "target_id": "proposition"
+}
