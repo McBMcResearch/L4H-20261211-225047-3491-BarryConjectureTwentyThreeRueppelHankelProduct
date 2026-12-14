@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(r_k=1\\) when \\(k+1\\) is a power of two, and let \\(r_k=0\\) otherwise, for \\(k\\ge 0\\).",
+      "id": "rueppel-sequence",
+      "lean_fragment": "  let rueppel : ℕ → ℤ := fun k =>\n    if k + 1 = 2 ^ Nat.log2 (k + 1) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h_n=\\det(r_{i+j})_{0\\le i,j\\le n}",
+      "id": "unshifted-hankel",
+      "lean_fragment": "    let h := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val))).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_n=\\det(r_{i+j+1})_{0\\le i,j\\le n}",
+      "id": "once-shifted-hankel",
+      "lean_fragment": "    let H := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val + 1))).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer \\(m\\), let \\(a(m)\\in\\{0,1\\}\\) be the number of maximal blocks of consecutive ones in the binary expansion of \\(m\\), reduced modulo two. This is OEIS A268411.",
+      "id": "binary-runs-parity",
+      "lean_fragment": "  let runParity : ℕ → ℕ := fun m =>\n    (Finset.sum (Finset.range m) fun j =>\n      if (m / 2 ^ j) % 2 = 1 ∧ (m / 2 ^ (j + 1)) % 2 = 0 then 1 else 0) % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every \\(n\\ge 0\\),",
+      "id": "all-indices",
+      "lean_fragment": "  ∀ n : ℕ,\n    let h := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val))).det\n    let H := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val + 1))).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every \\(n\\ge 0\\),\n\\[\n\\frac{1+(-1)^n h_n H_n}{2}=a(n+1)?\n\\]",
+      "id": "signed-product-identity",
+      "lean_fragment": "  ∀ n : ℕ,\n    let h := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val))).det\n    let H := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val + 1))).det\n    1 + (-1 : ℤ) ^ n * h * H = 2 * (runParity (n + 1) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b14763fcb8d5c1f3b25f12b55d6e866b2c7267bd",
+  "reading": {
+    "en": {
+      "contribution": "The target states Barry’s sequence equality at every nonnegative index. It constructs the shifted and unshifted determinants and expresses the printed fraction by clearing its constant denominator.",
+      "credit": "Paul Barry proposed the identity in Conjecture 23 of arXiv version two. Section One supplies the Rueppel coefficients and Hankel indexing, and page fourteen defines the parity sequence and its shift.",
+      "motivation": "The matrix size determines both integer Hankel determinants and the binary expansion whose blocks of ones are counted. The conjecture asks whether the signed determinant product encodes the parity of that count at every size.",
+      "statement": "Is it true that for every \\(n\\ge 0\\),\n\\[\n\\frac{1+(-1)^n h_n H_n}{2}=a(n+1)?\n\\]",
+      "title": "Barry’s Conjecture Twenty-Three on the Rueppel Hankel Product"
+    },
+    "zh": {
+      "contribution": "目标覆盖 Barry 序列等式的全部非负指标，构造原序列与一次前移序列的行列式，并清除印刷公式中常数二作分母的写法。",
+      "credit": "Paul Barry 在 arXiv 第二版的第 23 号猜想提出该恒等式。第 1 节给出 Rueppel 系数和汉克尔变换的下标约定，第 14 页给出二进制奇偶序列及其取值下标。",
+      "motivation": "矩阵阶数既确定两个整数汉克尔行列式，也确定用来统计连续一段的二进制展开。猜想问两者的带符号乘积能否在每个阶数上给出该段数的奇偶性。",
+      "statement": "是否对每个 \\(n\\ge 0\\) 都有\n\\[\n\\frac{1+(-1)^n h_n H_n}{2}=a(n+1)?\n\\]",
+      "title": "Barry 关于 Rueppel 序列汉克尔行列式乘积的第二十三号猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225047-3491-BarryConjectureTwentyThreeRueppelHankelProduct",
+  "review_scope": {
+    "boundary_cases": "包含 n=0 的一阶边界，h_0=H_0=1，a(1)=1。段数函数在 m=0 由空和给零。n=4 对应二进制 101，两个一段使奇偶值为零。",
+    "correspondence": {
+      "conclusion": "冻结双语题面保留分式等式。Lean 在整数上保留指数 n 的符号，将 a(n+1) 转为整数并同乘二，得到等价等式。",
+      "correspondence": "对每个 n，两个对象的矩阵项与奇偶函数逐值对应。对印刷式在有理数中乘非零常数二即可得到 Lean 等式，嵌入整数后的成立与失效均对应。",
+      "definitions": "第 2 页的生成函数将 r_k 的支撑固定为二的幂减一，两个行列式按零起始约定取 n+1 阶。用最高位及其上一位识别每个全为一的极大连续段。",
+      "hypotheses": "原问只要求序列指标非负，无额外参数限制。所有正整数 k+1 上的二进制对数判断、所有行列指标和段数求和范围均由目标直接给定。",
+      "reviewer": "site-review-XTCxZ5P6zsuxhMQ8POMLEbYKKfuPdZ1tnkuvPTLyumQ",
+      "scope": "采用第 23 号猜想的整条序列，涵盖所有 n≥0，并含 Barry 指定的一次前移和 A268411 取 n+1。附录的通式、第 12 页的前缀与第 7 页猜想十各有自己的范围。",
+      "source_statement": "Paul Barry, Section 6, page 14. “We let \\(h_n\\) denote the Hankel transform of the Rueppel sequence \\(r_n\\), and we let \\(H_n\\) denote the Hankel transform of the once shifted Rueppel sequence \\(r_{n+1}\\).” “Conjecture 23. The sequence \\(\\frac{1+(-1)^n h_n H_n}{2}\\) is equal to the sequence A268411(n+1), where the sequence A268411 gives the parity of the number of runs of 1’s in the binary representation of \\(n\\).”"
+    },
+    "dependencies": "数学定义来自 Barry 的 arXiv 第二版第 1 至 2 页和第 14 页。Lean 使用 Mathlib 的 Nat.log2、整数矩阵行列式以及自然数的整除、取模与有限求和。",
+    "domains": "n 与 Rueppel 系数下标均为自然数，两个矩阵各用 Fin (n+1) 作行列指标，在整数上取行列式。二进制统计在自然数上定义，并在 m=n+1 处求值。",
+    "nonvacuity": "无前置假设或抽象存在条件。每个自然数 n 都给出具体矩阵与奇偶值。证明全称等式即回答原问为真，任何一个失败指标足以回答为假。",
+    "preparer": "site-publication-b14763fcb8d5c1f3b25f12b55d6e866b2c7267bd",
+    "reviewer": "site-review-XTCxZ5P6zsuxhMQ8POMLEbYKKfuPdZ1tnkuvPTLyumQ",
+    "source_sha256": "f43fdccb4dbbb3d42dbf5989e0126399533af86291183fd05ba956c4fa88381a",
+    "target_digest": "7b8c267304d6fb321664e1822052a15dabc63231d7f550ae4540f47e834e610f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Section Six, Conjecture Twenty-Three, page fourteen, in the second arXiv version. The definitions are in Section One, pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry proposed this product identity. The related signed comparison is discussed after Conjecture Eight of the same paper.",
+    "revision": "b14763fcb8d5c1f3b25f12b55d6e866b2c7267bd",
+    "sha256": "f43fdccb4dbbb3d42dbf5989e0126399533af86291183fd05ba956c4fa88381a"
+  },
+  "source_digest": "f43fdccb4dbbb3d42dbf5989e0126399533af86291183fd05ba956c4fa88381a",
+  "sources": {
+    "README.md": {
+      "sha256": "f43fdccb4dbbb3d42dbf5989e0126399533af86291183fd05ba956c4fa88381a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let rueppel : ℕ → ℤ := fun k =>\n    if k + 1 = 2 ^ Nat.log2 (k + 1) then 1 else 0\n  let runParity : ℕ → ℕ := fun m =>\n    (Finset.sum (Finset.range m) fun j =>\n      if (m / 2 ^ j) % 2 = 1 ∧ (m / 2 ^ (j + 1)) % 2 = 0 then 1 else 0) % 2\n  ∀ n : ℕ,\n    let h := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val))).det\n    let H := (Matrix.of (fun i j : Fin (n + 1) => rueppel (i.val + j.val + 1))).det\n    1 + (-1 : ℤ) ^ n * h * H = 2 * (runParity (n + 1) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "7b8c267304d6fb321664e1822052a15dabc63231d7f550ae4540f47e834e610f"
+  },
+  "target_id": "proposition"
+}
